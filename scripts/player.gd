@@ -22,6 +22,7 @@ class_name Player extends CharacterBody3D
 # Constants
 var camera_max_angle = 80
 var camera_min_angle = -80
+var mouse_sensitivity = 0.005
 @onready var rng = RandomNumberGenerator.new()
 
 # Signals
@@ -62,8 +63,8 @@ func _unhandled_input(event: InputEvent):
 	
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
-			self.rotate_y(-event.relative.x * 0.01)
-			camera.rotate_x(-event.relative.y * 0.01)
+			self.rotate_y(-event.relative.x * mouse_sensitivity)
+			camera.rotate_x(-event.relative.y * mouse_sensitivity)
 			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(camera_min_angle), deg_to_rad(camera_max_angle))
 
 func _physics_process(delta):
